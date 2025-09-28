@@ -1,0 +1,249 @@
+<html>
+<style>
+    .register {
+        background: -webkit-linear-gradient(left, #3931af, #00c6ff);
+        margin: 3% auto;
+        padding: 3%;
+        color: black;
+    }
+    
+    .register-left {
+        text-align: center;
+        color: black;
+        margin-top: 4%;
+    }
+    
+    .register-left input {
+        border: none;
+        border-radius: 1.5rem;
+        padding: 2%;
+        width: 60%;
+        background: #f8f9fa;
+        font-weight: bold;
+        color: black;
+        margin-top: 30%;
+        margin-bottom: 3%;
+        cursor: pointer;
+    }
+    
+    .register-right {
+        background: #f8f9fa;
+        border-top-left-radius: 10% 50%;
+        border-bottom-left-radius: 10% 50%;
+    }
+    
+    .register-left img {
+        margin-top: 15%;
+        margin-bottom: 5%;
+        width: 25%;
+        -webkit-animation: mover 2s infinite alternate;
+        animation: mover 1s infinite alternate;
+    }
+    
+    @-webkit-keyframes mover {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-20px); }
+    }
+    
+    @keyframes mover {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-20px); }
+    }
+    
+    .register-left p {
+        font-weight: lighter;
+        padding: 12%;
+        margin-top: -9%;
+        color: black;
+    }
+    
+    .register .register-form {
+        padding: 10%;
+        margin-top: 10%;
+    }
+    
+    .btn-primary {
+        float: right;
+        margin-top: 10%;
+        border: none;
+        border-radius: 20px;
+        padding: 5%;
+        background: #0062cc;
+        color: #fff;
+        font-weight: 600;
+        width: 50%;
+        cursor: pointer;
+    }
+    
+    .register .nav-tabs {
+        margin-top: 3%;
+        border: none;
+        background: #0062cc;
+        border-radius: 1.5rem;
+        width: 28%;
+        float: right;
+    }
+    
+    .register .nav-tabs .nav-link {
+        padding: 2%;
+        height: 34px;
+        font-weight: 600;
+        color: #fff;
+        border-top-right-radius: 1.5rem;
+        border-bottom-right-radius: 1.5rem;
+    }
+    
+    .register .nav-tabs .nav-link:hover {
+        border: none;
+    }
+    
+    .register .nav-tabs .nav-link.active {
+        width: 100px;
+        color: #0062cc;
+        border: 2px solid #0062cc;
+        border-top-left-radius: 1.5rem;
+        border-bottom-left-radius: 1.5rem;
+    }
+    
+    .register-heading {
+        text-align: center;
+        margin-top: 8%;
+        margin-bottom: -15%;
+        color: black;
+    }
+    
+</style>    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+
+<div class="container register">
+                <div class="row">
+                    <div class="col-md-3 register-left">
+                        <h3>Quiz Lab</h3>
+                        <input type="submit" name="" value="Login"/><br/>
+                    </div>
+                    <div class="col-md-9 register-right">
+                    
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                                <h3 class="register-heading">Web Engineering Lab</h3>
+                                <form method="POST" action="/insert" autocomplete="off">
+                                <div class="row register-form">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <input type="text" id="id" name="id" placeholder="ID *" class="form-control" />
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" id="firstname" class="form-control" name="firstname" placeholder="First Name *" value="" />
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" id="lastname" class="form-control" name="lastname" placeholder="Last Name *" value="" />
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="password" id="password" class="form-control" name="password" placeholder="Password *" value="" onkeyup="checkPasswordMatch()" />
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="password" id="confirmPassword" class="form-control" name="confirmPassword"  placeholder="Confirm Password *" value="" onkeyup="checkPasswordMatch()" />
+                                        </div>
+                                        <span id="password_error" style="color:red;"></span>
+                                        <div class="form-group">
+                                            <div class="maxl">
+                                                <label class="radio inline"> 
+                                                    <input type="radio" id="gender" name="gender" value="male" checked>
+                                                    <span> Male </span> 
+                                                </label>
+                                                <label class="radio inline"> 
+                                                    <input type="radio" id="gender" name="gender" value="female">
+                                                    <span>Female </span> 
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <input type="email" id="email" class="form-control" name="email" placeholder="Your Email *" value="" />
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" id="phone" minlength="10" maxlength="10" name="phone" class="form-control" placeholder="Your Phone *" value="" />
+                                        </div>
+                                        <div class="form-group">
+                                            <select class="form-control">
+                                                <option class="hidden"  selected disabled>Please select your Sequrity Question</option>
+                                                <option>What is your Birthdate?</option>
+                                                <option>What is Your old Phone Number</option>
+                                                <option>What is your Pet Name?</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" id="answer" class="form-control" name="answer" placeholder="Enter Your Answer *" value="" />
+                                        </div>
+                                        <input name="register" onclick="submit();" value="Register" class="btn btn-primary"/>
+                                        <input name="get" onclick="getdata();" value="Get" class="btn btn-primary"/>
+                                        <button onclick="submitForm();" class="btn btn-primary">Update</button>
+                                    </div>
+                                </div>
+                            </div>
+</form>
+<script>
+    function submitForm() {
+      var password = $("#password").val();
+      var confirmPassword = $("#confirmPassword").val();
+  
+      if (password !== confirmPassword) {
+        $("#password_error").html("Passwords do not match!");
+        return;
+      }
+  
+      var data = {
+        id: $("#id").val(),
+        firstname: $("#firstname").val(),
+        lastname: $("#lastname").val(),
+        password: $("#password").val(),
+        email: $("#email").val(),
+        phone: $("#phone").val(),
+        answer: $("#answer").val(),
+        gender: $("#gender").val()
+      };
+  
+      // Only send the AJAX request if the passwords match
+      $.ajax({
+        url: 'http://localhost:4000/updateData',
+        type: 'POST',
+        data: JSON.stringify(data),
+        contentType: 'application/json',
+        success: function (result) {
+          alert('Data updated successfully');
+        },
+        error: function () {
+          alert('Error updating data');
+        }
+      });
+    }
+  
+    function getdata() {
+      alert("data get fun");
+      var id = $("#id").val();
+      $.ajax({
+        url: 'http://localhost:4000/getdata/' + id,
+        type: 'GET',
+        success: function (result) {
+          console.log(result.firstname);
+          $("#firstname").val(result.firstname);
+          $("#lastname").val(result.lastname);
+          $("#password").val(result.password);
+          $("#email").val(result.email);
+          $("#phone").val(result.phone);
+          $("#answer").val(result.answer);
+          $("#gender").val(result.gender);
+        },
+        error: function () {
+          alert('Error getting data');
+        }
+      });
+    }
+  </script>

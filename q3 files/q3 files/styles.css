@@ -1,0 +1,89 @@
+.member-profile-container {
+    width: 50%;
+    margin: 0 auto;
+    background-color: #f2f2f2;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.member-profile-container h2 {
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.member-profile-container input, .member-profile-container textarea {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.member-profile-container button {
+    background-color: blue;
+    color: white;
+    padding: 10px 20px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.member-profile-container button:hover {
+    background-color: #45a049;
+}
+#submitBtn
+{
+    margin-left: 35rem;
+}
+#memberProfileForm {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 600px;
+  }
+  
+  #memberProfileForm label {
+    flex-basis: 50%;
+    max-width: 50%;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  
+  #memberProfileForm input,
+  #memberProfileForm textarea {
+    flex-basis: 50%;
+    max-width: 50%;
+    padding: 5px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  
+  #submitBtn {
+    margin-top: 10px;
+  }
+  #memberProfileForm {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 600px;
+  }
+  
+  #memberProfileForm label,
+  #memberProfileForm input {
+    flex-basis: 50%;
+    max-width: 50%;
+    box-sizing: border-box;
+  }
+  
+  #memberProfileForm label {
+    margin-bottom: 10px;
+  }
+  
+  #memberProfileForm input {
+    margin-bottom: 20px;
+    padding: 5px;
+  } 

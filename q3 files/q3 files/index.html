@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member Profile</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <div class="member-profile-container">
+        <h2>Member Profile</h2>
+        <div id="memberProfileForm">
+            <label class="col-form-label"><b>Member Last Name</b></label>
+         
+            <input type="text" id="lastName" name="lastName" placeholder="Member Last Name"><br>
+            <label class="col-form-label"><b>Member First Name</b></label>
+            <input type="text" id="firstName" name="firstName" placeholder="Member First Name"><br>
+            <label class="col-form-label"><b>Member Address</b></label>
+            <textarea id="address" name="address" placeholder="Member Address"></textarea><br>
+            <label class="col-form-label"><b>Member Email</b></label>
+            <input type="text" id="email" name="email" placeholder="Member Email"><br>
+            <label class="col-form-label"><b>Loan#</b></label>
+            <input type="text" id="loanNumber" name="loanNumber" placeholder="Loan #"><br>
+            <label class="col-form-label"><b>lender</b></label>
+            <input type="text" id="lender" name="lender" placeholder="Lender"><br>
+            <label class="col-form-label"><b>Loan Amount</b></label>
+            <input type="text" id="loanAmount" name="loanAmount" placeholder="Loan Amount"><br>
+            <label class="col-form-label"><b>Interest Rate</b></label>
+            <input type="text" id="interestRate" name="interestRate" placeholder="Interest Rate"><br>
+            <label class="col-form-label"><b>Monthly principle and interest Payment</b></label>
+            <input type="text" id="monthlyPayment" name="monthlyPayment" placeholder="Monthly Principal & Interest Payment"><br>
+            <label class="col-form-label"><b>Monthly Impounded Taxes</b></label>
+            <input type="text" id="monthlyTaxes" name="monthlyTaxes" placeholder="Monthly Impound Taxes"><br>
+            <button type="submit" id="submitBtn" onclick="insertion()">Submit</button>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script>
+   
+    
+        function insertion()
+        {
+            
+         var lastName = $('#lastName').val();
+         alert(lastName);
+         var firstName = $('#firstName').val();
+         var address = $('#address').val();
+         var email = $('#email').val(); 
+         var loanNumber = $('#loanNumber').val(); 
+         var lender = $('#lender').val(); 
+         var loanAmount = $('#loanAmount').val(); 
+         var interestRate = $('#interestRate').val(); 
+         var monthlyPayment = $('#monthlyPayment').val(); 
+         var monthlyTaxes = $('#monthlyTaxes').val(); 
+         var data = {lastName : lastName, firstName : firstName,address : address , email : email , loanNumber : loanNumber,lender :lender,loanAmount :loanAmount,interestRate :interestRate,monthlyPayment : monthlyPayment , monthlyTaxes : monthlyTaxes};
+         
+    let post = JSON.stringify(data);
+    console.log(post);
+    $.ajax({
+        url: 'http://localhost:9000/insert',
+	headers: {
+        'Content-Type':'application/json'
+    },			
+        type: 'POST',
+        contentType: 'application/json',
+        data: post,
+        success: function(){
+	 
+		alert("Data Inserted");
+
+        },
+        error: function(){
+            alert('error');
+        }
+    });
+        }
+  
+    </script>
+</body>
+</html>
